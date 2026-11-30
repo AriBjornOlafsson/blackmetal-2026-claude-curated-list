@@ -181,7 +181,7 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.88rem; }
 
   <section aria-labelledby="hon">
     <h2 id="hon">Honourable mentions</h2>
-    <p class="tier-note">Worth your time. Entries marked “to verify” came from the second list and were not independently checked.</p>
+    <p class="tier-note">Worth your time. Entries marked “to verify” came from the second list and were not independently checked. Links are shown only where they were confirmed.</p>
     <ul class="hm" id="hmlist"></ul>
   </section>
 
@@ -192,7 +192,8 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.88rem; }
       <li>Mayhem and Dimmu Borgir move back into the chart. Mayhem charted in the top 10 across several European countries, and Dimmu Borgir’s first album of new material in eight years topped Sputnikmusic’s black metal ranking.</li>
       <li>Deafheaven and Drudkh move to the short-release section because both are EPs.</li>
       <li>Trhä’s title follows Sputnikmusic’s listing, which differs from the second list.</li>
-      <li>Release-specific links are used where the page was confirmed; otherwise links open a search on Spotify or Bandcamp, which lands on the release in one click.</li>
+      <li>Wayfarer moves to the honourable mentions because their new album is gothic Americana rather than black metal, and Saor moves there because Caledonia re-records old songs. Bacht’n de Vulle Moane and Night of the Vampire, both on Decibel’s list, take their places.</li>
+      <li>Every Spotify and Bandcamp link was checked against the release’s own page. Where only the band’s artist page could be confirmed, the link says so, and where nothing could be confirmed the entry says “not found” instead of guessing.</li>
     </ul>
   </section>
 
@@ -203,61 +204,63 @@ footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.88rem; }
 </div>
 
 <script>
-const sp = (q) => "https://open.spotify.com/search/" + encodeURIComponent(q);
-const bc = (q) => "https://bandcamp.com/search?q=" + encodeURIComponent(q) + "&item_type=a";
+// Every link below was confirmed on the release's own Spotify or Bandcamp page.
+// Missing links are shown as "not found" rather than guessed.
+const S = (id) => "https://open.spotify.com/album/" + id;
+const SA = (id) => "https://open.spotify.com/artist/" + id;
 
-// d: direct links where confirmed. Anything missing falls back to a search link.
 const chart = [
-  ["Panopticon","Det hjemsøkte hjertet","USA","Atmospheric / folk black metal","Closes the Laurentian trilogy. Top black metal album by AOTY user score, #12 on Decibel, near-perfect Angry Metal Guy review."],
-  ["Hulder","Verbolgen","USA","Traditional / medieval black metal","Highest pure black metal entry on Decibel’s Top 40 at #3. First record with Necreon as a full partner."],
-  ["Mgła","Traitors to the Human Cause","Poland","Melodic black metal","Surprise fifth album, first since 2019’s Age of Excuse. Released 24 November, so its standing is still forming.",{bc:"https://no-solace.bandcamp.com/album/traitors-to-the-human-cause"},"new"],
-  ["Mayhem","Liturgy of Death","Norway","Black metal","40th-anniversary album and the year’s biggest commercial black metal event: #3 Austria, #7 Germany. Reviews divided."],
-  ["Dimmu Borgir","Grand Serpent Rising","Norway","Symphonic black metal","First album of new material in eight years. Sputnikmusic’s #1 black metal album of 2026."],
-  ["A Forest of Stars","Stack Overflow In Corpse Pile Interface","England","Avant-garde black metal","A 73-minute epic Metal Hammer called possibly the most adventurous black metal album of the year."],
-  ["Saidan","Fangdriller: Scars Beneath Memory’s Wrist","USA","Melodic black metal / visual kei","The year’s strongest candidate for stylistic influence. Sputnikmusic #3."],
-  ["Wolves in the Throne Room","Estuary","USA","Atmospheric black metal","First new album since 2021 from the band that defined Cascadian black metal."],
-  ["Sigh","Goh-Ka","Japan","Avant-garde black metal","Metal Hammer’s highest-rated album of 2026 in any genre. Decibel #32."],
-  ["Worm","Necropalace","USA","Symphonic black metal / death-doom","Century Media debut and a big step up. Decibel #37."],
-  ["Hellripper","Coronach","Scotland","Blackened speed metal","Blabbermouth’s #1 black metal album, Decibel #14. Flag-bearer of the speed/black revival."],
-  ["Misotheist","De Pinte","Norway","Trondheim / dissonant black metal","Fourth album, built around a 21-minute title track. Widely called the band’s best."],
-  ["Miserere Luminis","Sidera","Canada","Atmospheric / progressive black metal","Montreal trio’s third album. Top-five by user score on AOTY."],
-  ["Enslaved","Mið","Norway","Progressive black metal","Out 30 October. Early reviews strong; long-term weight still to settle.",{bc:"https://enslaved.bandcamp.com/album/mi"}],
-  ["Këkht Aräkh","Morning Star","Ukraine","Raw black metal / dark folk","Romantic lo-fi aesthetic with outsized cultural pull. Sputnikmusic staff score 90."],
-  ["The Ruins of Beverast","Tempelschlaf","Germany","Blackened doom","Ritualistic, oppressive, and a reference point for the black-doom underground."],
-  ["Spirit Possession","Cathedral Speech","USA","Occult / experimental black metal","Twisted guitar technique that other underground players will be studying."],
+  ["Panopticon","Det hjemsøkte hjertet","USA","Atmospheric / folk black metal","Closes the Laurentian trilogy. Top black metal album by AOTY user score, #12 on Decibel, near-perfect Angry Metal Guy review.",{bc:"https://thetruepanopticon.bandcamp.com/album/det-hjems-kte-hjertet",spNote:"Not on Spotify (Austin Lunn pulled his music)"}],
+  ["Hulder","Verbolgen","USA","Traditional / medieval black metal","Highest pure black metal entry on Decibel’s Top 40 at #3. First record with Necreon as a full partner.",{bc:"https://20buckspin.bandcamp.com/album/verbolgen",sp:SA("65vrcJ67suxLePeEhUtLLo"),spKind:"artist"}],
+  ["Mgła","Traitors to the Human Cause","Poland","Melodic black metal","Surprise fifth album, first since 2019’s Age of Excuse. Released 24 November, so its standing is still forming.",{sp:S("4Ka9zWnyIZquHCIYr1GP3W"),bc:"https://no-solace.bandcamp.com/album/traitors-to-the-human-cause"},"new"],
+  ["Mayhem","Liturgy of Death","Norway","Black metal","40th-anniversary album and the year’s biggest commercial black metal event: #3 Austria, #7 Germany. Reviews divided.",{sp:S("2C8tHSlAS7hGeHCJhvpuGW")}],
+  ["Dimmu Borgir","Grand Serpent Rising","Norway","Symphonic black metal","First album of new material in eight years. Sputnikmusic’s #1 black metal album of 2026.",{sp:S("5vO7AYAWlgTAKVMoHs0Bpt")}],
+  ["A Forest of Stars","Stack Overflow In Corpse Pile Interface","England","Avant-garde black metal","A 73-minute epic Metal Hammer called possibly the most adventurous black metal album of the year.",{sp:S("0mlhi1whQOvQRCWFqCEn5T"),bc:"https://a-forest-of-stars.bandcamp.com/album/stack-overflow-in-corpse-pile-interface"}],
+  ["Saidan","Fangdriller: Scars Beneath Memory’s Wrist","USA","Melodic black metal / visual kei","The year’s strongest candidate for stylistic influence. Sputnikmusic #3.",{sp:S("5t9wUkHrBw6oKmlFDA48uo"),bc:"https://saidan.bandcamp.com",bcKind:"artist"}],
+  ["Wolves in the Throne Room","Estuary","USA","Atmospheric black metal","First new album since 2021 from the band that defined Cascadian black metal.",{sp:S("511sRdt65eu4O7kciac68R"),bc:"https://wolvesinthethroneroom.bandcamp.com/album/estuary"}],
+  ["Sigh","Goh-Ka","Japan","Avant-garde black metal","Metal Hammer’s highest-rated album of 2026 in any genre. Decibel #32.",{sp:S("1c8i8e2R9qdxr0JznsHi2q"),bc:"https://peaceville.bandcamp.com/album/goh-ka"}],
+  ["Worm","Necropalace","USA","Symphonic black metal / death-doom","Century Media debut and a big step up. Decibel #37.",{bc:"https://wormgloom.bandcamp.com/album/necropalace-24-bit-hd-audio"}],
+  ["Hellripper","Coronach","Scotland","Blackened speed metal","Blabbermouth’s #1 black metal album, Decibel #14. Flag-bearer of the speed/black revival.",{sp:S("3JvhmAMQcejr2pWQCyjx4p"),bc:"https://hellripper.bandcamp.com",bcKind:"artist"}],
+  ["Misotheist","De Pinte","Norway","Trondheim / dissonant black metal","Fourth album, built around a 21-minute title track. Widely called the band’s best.",{sp:S("17sHsFOj8YhIl5HuBjmjFg"),bc:"https://terraturpossessions.bandcamp.com/album/de-pinte"}],
+  ["Miserere Luminis","Sidera","Canada","Atmospheric / progressive black metal","Montreal trio’s third album. Top-five by user score on AOTY.",{sp:S("3h0ieV8KGzvq9eziyYi5ui"),bc:"https://miserereluminis.bandcamp.com/album/sidera"}],
+  ["Enslaved","Mið","Norway","Progressive black metal","Out 30 October. Early reviews strong; long-term weight still to settle.",{sp:S("4YMrTpx1I30qGlSsRzzwMm"),bc:"https://enslaved.bandcamp.com/album/mi"}],
+  ["Këkht Aräkh","Morning Star","Ukraine","Raw black metal / dark folk","Romantic lo-fi aesthetic with outsized cultural pull. Sputnikmusic staff score 90.",{sp:S("5dK5aB6LRsxm6kzU6ih5F7"),bc:"https://kekhtarakh.bandcamp.com",bcKind:"artist"}],
+  ["The Ruins of Beverast","Tempelschlaf","Germany","Blackened doom","Ritualistic, oppressive, and a reference point for the black-doom underground.",{sp:S("74Dzu5BG67boWHHpxr1dxt"),bc:"https://theruinsofbeverast.bandcamp.com/album/tempelschlaf"}],
+  ["Spirit Possession","Cathedral Speech","USA","Occult / experimental black metal","Twisted guitar technique that other underground players will be studying.",{sp:S("14Pw1OlesCxdciqyll7iGQ"),bc:"https://spiritpossession.bandcamp.com/album/cathedral-speech"}],
   ["Inferno","The Anthropic Sophisms (On the Heights of Despair)","Czechia","Avant-garde / dissonant black metal","Ninth album, on Debemur Morti. Industrial and motorik pulses inside deep-space black metal.",{bc:"https://pureinferno.bandcamp.com/album/the-anthropic-sophisms-on-the-heights-of-despair"}],
-  ["Ultha","A Light So Dim","Germany","Experimental black metal","Their boldest experiment, and it mostly works."],
-  ["Krallice","Scour Order","USA","Technical / experimental black metal","A musician’s black metal record."],
-  ["Darkthrone","Pre-Historic Metal","Norway","Black / heavy metal","21st album in their 40th year. Divisive as ever, still a reference point."],
-  ["MØL","DREAMCRUSH","Denmark","Blackgaze","Critic score of 85 on AOTY. Black metal’s reach beyond its own audience."],
-  ["Winterfylleth","The Unyielding Season","England","Atmospheric / pagan black metal","Blabbermouth’s #2 black metal album."],
-  ["Wayfarer","Riders of the Setting Sun","USA","Western black metal","Decibel #31. The frontier niche keeps growing."],
-  ["Mannveira","Vesöld","Iceland","Dissonant / psychedelic black metal","Second album, on Dark Descent, with members of Altari and Forsmán. A strong Reykjavík entry.",{sp:"https://open.spotify.com/artist/4DPVJiHjNjjmXYoTvTUknP",spKind:"artist",bc:"https://mannveira.bandcamp.com",bcKind:"artist"}],
-  ["Mental Cruelty","Echoes of a Forlorn Land","Germany","Blackened death / symphonic","A deathcore band’s full blackened pivot. AOTY critic score 90."],
-  ["Devil Master","Bloody Dreams","USA","Blackened punk","Decibel #22."],
-  ["Fire Magic","Memories of Fire","USA","Underground black metal","Decibel #40, and a word-of-mouth underground favourite."],
-  ["Trhä","din cëppehen lëvatsë ë∫ nu debu£ gjërima","USA","Raw / atmospheric black metal","Sputnikmusic’s #1 black metal album by member vote."],
-  ["Gorrch","Stillamentum","Italy","Dissonant black metal","Abrasive, complex and highly rated by underground listeners."],
-  ["Vreid","The Skies Turn Black","Norway","Melodic black metal","Blabbermouth #6."],
-  ["Taake","En skog av nidstang","Norway","Black metal","Hoest’s Bergen black metal, still uncompromising."],
-  ["Arckanum","Beswærilsin","Sweden","Black metal","Topped at least one dedicated listener ranking."],
+  ["Ultha","A Light So Dim","Germany","Experimental black metal","Their boldest experiment, and it mostly works.",{sp:S("1y2LZERQkTKDitNqFn8I51"),bc:"https://ultha.bandcamp.com/album/a-light-so-dim"}],
+  ["Krallice","Scour Order","USA","Technical / experimental black metal","Their most explicitly black metal record in years. A musician’s black metal record.",{sp:SA("7pICtPXy11dc7D82jsF1Xy"),spKind:"artist",bc:"https://krallice.bandcamp.com/album/scour-order"}],
+  ["Darkthrone","Pre-Historic Metal","Norway","Black / heavy metal","21st album in their 40th year. Divisive as ever, still a reference point.",{sp:S("2yJYLyYqZUnfnpv58WuZdO"),bc:"https://peaceville.bandcamp.com/album/pre-historic-metal"}],
+  ["MØL","DREAMCRUSH","Denmark","Blackgaze","Critic score of 85 on AOTY. Black metal’s reach beyond its own audience.",{sp:S("7yhRQwh3CzBBrvPi5Xea22"),bc:"https://moeldk.bandcamp.com/album/dreamcrush"}],
+  ["Winterfylleth","The Unyielding Season","England","Atmospheric / pagan black metal","Blabbermouth’s #2 black metal album.",{sp:SA("0cKyWvYnOGpPV2NpulEYf5"),spKind:"artist",bc:"https://winterfylleth.bandcamp.com/album/the-unyielding-season"}],
+  ["Mannveira","Vesöld","Iceland","Dissonant / psychedelic black metal","Second album, on Dark Descent, with members of Altari and Forsmán. A strong Reykjavík entry.",{sp:SA("4DPVJiHjNjjmXYoTvTUknP"),spKind:"artist",bc:"https://mannveira.bandcamp.com/album/ves-ld"}],
+  ["Mental Cruelty","Echoes of a Forlorn Land","Germany","Blackened death / symphonic","A deathcore band’s full blackened pivot. AOTY critic score 90.",{sp:S("7lfUw2CffJEMZncAgSUaxC"),bc:"https://mentalcruelty.bandcamp.com/album/echoes-of-a-forlorn-land-24-bit-hd-audio"}],
+  ["Devil Master","Bloody Dreams","USA","Blackened punk","Decibel #22.",{sp:SA("4AMKnzwsd1nq6EjUdVNi4i"),spKind:"artist",bc:"https://devilmaster.bandcamp.com/album/bloody-dreams"}],
+  ["Fire Magic","Memories of Fire","USA","Traditional black metal","Decibel #40, and a word-of-mouth underground favourite.",{sp:S("6wsPHP3vASsjDiJK2i9QP3"),bc:"https://stygianblackhand.bandcamp.com/album/memories-of-fire"}],
+  ["Trhä","din cëppehen lëvatsë ë∫ nu debu£ gjërima","USA","Raw / atmospheric black metal","Sputnikmusic’s #1 black metal album by member vote. Released the same day as a companion album, ∫um’ad∂ejja o§tovaj.",{bc:"https://trha.bandcamp.com/album/din-c-ppehen-l-vats-nu-debu-gj-rima",spNote:"Not found on Spotify"}],
+  ["Gorrch","Stillamentum","Italy","Dissonant black metal","Abrasive, Penderecki-level tension. A Bandcamp Daily essential release.",{sp:S("6dX5Oh7QICDiWWYHjmyuKH"),bc:"https://gorrch.bandcamp.com/album/stillamentum"}],
+  ["Vreid","The Skies Turn Black","Norway","Melodic black metal","First album in five years. Blabbermouth #6.",{sp:S("5vJeMEvsyyR32s2xP1WFW7"),bc:"https://vreid.bandcamp.com/album/the-skies-turn-black"}],
+  ["Taake","En skog av nidstang","Norway","Black metal","Hoest’s ninth album: four long, uncompromising Bergen black metal pieces.",{sp:S("7fJLSw5uRzw82x1Pi5V8gX")}],
+  ["Arckanum","Beswærilsin","Sweden","Black metal","Shamaatae revives the project nine years after it seemed finished.",{sp:SA("7CXgiYtZiPnwxHM8ad4hNZ"),spKind:"artist",bc:"https://arckanumdarknessshallrise.bandcamp.com/album/besw-rilsin"}],
+  ["Stormkeep","The Nocturnes of Iswylm","USA","Symphonic black metal","Keeps the 90s symphonic flame lit.",{sp:SA("1qBAMIG8efDyEUGA9axXHD"),spKind:"artist",bc:"https://stormkeep-odl.bandcamp.com/album/the-nocturnes-of-iswylm-24-bit-hd-audio"}],
   ["Noctule","Extinguish Thy Flame","USA","Melodic black metal","Metal Hammer score 80."],
-  ["Stormkeep","The Nocturnes of Iswylm","USA","Symphonic black metal","Keeps the 90s symphonic flame lit."],
   ["Mork","Monolitt","Norway","Black metal","Steady, well-received Norwegian release."],
-  ["Saor","Caledonia","Scotland","Atmospheric / folk black metal","Late-year release from the Celtic atmospheric mainstay."],
+  ["Bacht’n de Vulle Moane","Verdwazing der Dwazen","Belgium","Black metal","Decibel #25."],
   ["Kommodus","Gilded Scar Tissue","USA","Black metal","Rated highly by Sputnikmusic members."],
   ["Iron Firmament","In the Land of Pre-Human Kings","Canada","Black metal","Appears across several listener year-end lists."],
-  ["Fen","Elemental Part One: Mourning Earth","England","Atmospheric / post-black metal","Start of a new cycle from the UK atmospheric veterans."]
+  ["Fen","Elemental Part One: Mourning Earth","England","Atmospheric / post-black metal","Start of a new cycle from the UK atmospheric veterans."],
+  ["Night of the Vampire","The Enchanting Winds of the Dreamweaving Masquerade","USA","Vampiric black metal","Decibel #34."]
 ];
 
 const eps = [
-  ["Deafheaven","At Work in the Fields of the Bomb","USA","Post-black metal","Surprise three-track, 23-minute EP. Their heaviest material, and one of the year’s most visible black metal releases."],
+  ["Deafheaven","At Work in the Fields of the Bomb","USA","Post-black metal","Surprise three-track, 23-minute EP. Their heaviest material, and one of the year’s most visible black metal releases.",{sp:S("7tIVbLtTqWrlTnoPiLLA1R")}],
   ["Drudkh","Thaw","Ukraine","Atmospheric black metal","Short release that keeps the Eastern European atmospheric tradition current."]
 ];
 
+// [artist, album, unverified, links, note]
 const hm = [
-  ["Night of the Vampire","The Enchanting Winds of the Dreamweaving Masquerade",false],
-  ["Bacht’n de Vulle Moane","Verdwazing der Dwazen",false],
+  ["Wayfarer","Riders of the Setting Sun",false,{sp:S("4MNBj9upoM911S2jHtAYU6"),bc:"https://wayfarercolorado.bandcamp.com/album/riders-of-the-setting-sun"},"Moved off the chart: their first non-black-metal album, gothic Americana."],
+  ["Saor","Caledonia",false,{sp:S("1JsI8SwZUkgBHJzSck3ABA"),bc:"https://saor.bandcamp.com/album/caledonia-2"},"Moved off the chart: re-recordings of five early songs, not new material."],
   ["Teardrinker","I Hope This Hurts",false],
   ["Ashen Horde","The Harvest",false],
   ["Necrofier","Transcend into Oblivion",false],
@@ -284,17 +287,12 @@ const coverHtml = (artist, album) =>
 
 function linkHtml(artist, album, d) {
   d = d || {};
-  const q = artist + " " + album;
-  const spUrl = d.sp || sp(q);
-  const bcUrl = d.bc || bc(q);
-  const spLabel = d.sp ? (d.spKind === "artist" ? "Spotify (artist)" : "Spotify") : "Spotify";
-  const bcLabel = d.bc ? (d.bcKind === "artist" ? "Bandcamp (artist)" : "Bandcamp") : "Bandcamp";
-  const spNote = d.sp ? "" : ' <span class="kind">search</span>';
-  const bcNote = d.bc ? "" : ' <span class="kind">search</span>';
-  return '<div class="links">' +
-    '<a href="' + esc(spUrl) + '" target="_blank" rel="noopener">' + spLabel + '</a>' + spNote +
-    '<a href="' + esc(bcUrl) + '" target="_blank" rel="noopener">' + bcLabel + '</a>' + bcNote +
-    '</div>';
+  const parts = [];
+  if (d.sp) parts.push('<a href="' + esc(d.sp) + '" target="_blank" rel="noopener">Spotify' + (d.spKind === "artist" ? '</a> <span class="kind">artist page</span>' : '</a>'));
+  else parts.push('<span class="kind">' + esc(d.spNote || "Spotify link not found") + '</span>');
+  if (d.bc) parts.push('<a href="' + esc(d.bc) + '" target="_blank" rel="noopener">Bandcamp' + (d.bcKind === "artist" ? '</a> <span class="kind">artist page</span>' : '</a>'));
+  else parts.push('<span class="kind">' + esc(d.bcNote || "Bandcamp link not found") + '</span>');
+  return '<div class="links">' + parts.join("") + '</div>';
 }
 
 const tiers = [
@@ -475,14 +473,16 @@ function render() {
   hydrateCovers();
 }
 
-document.getElementById("eplist").innerHTML = eps.map(([a, b, c, s, why]) =>
+document.getElementById("eplist").innerHTML = eps.map(([a, b, c, s, why, d]) =>
   '<li>' + coverHtml(a, b) + '<div><p class="title"><span class="artist">' + esc(a) + '</span>, <span class="album">' + esc(b) + '</span></p>' +
-  '<p class="where">' + esc(c) + ', ' + esc(s) + '</p><p class="why">' + esc(why) + '</p>' + linkHtml(a, b) + '</div></li>'
+  '<p class="where">' + esc(c) + ', ' + esc(s) + '</p><p class="why">' + esc(why) + '</p>' + linkHtml(a, b, d) + '</div></li>'
 ).join("");
 
-document.getElementById("hmlist").innerHTML = hm.map(([a, b, unverified]) =>
+document.getElementById("hmlist").innerHTML = hm.map(([a, b, unverified, d, note]) =>
   '<li>' + coverHtml(a, b) + '<div><p class="title"><span class="artist">' + esc(a) + '</span>, <span class="album">' + esc(b) + '</span>' +
-  (unverified ? '<span class="flag">to verify</span>' : '') + '</p>' + linkHtml(a, b) + '</div></li>'
+  (unverified ? '<span class="flag">to verify</span>' : '') + '</p>' +
+  (note ? '<p class="why">' + esc(note) + '</p>' : '') +
+  (d ? linkHtml(a, b, d) : '') + '</div></li>'
 ).join("");
 
 document.querySelectorAll(".controls button").forEach(btn => {
